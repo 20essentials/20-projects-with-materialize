@@ -1,0 +1,238 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'Avion 3d',
+    repo: 'https://github.com/20essentials/project-1151',
+    localImage: '/assets/project-1151.avif',
+    id: '001'
+  },
+  {
+    title: 'SkinHead',
+    repo: 'https://github.com/20essentials/project-000-723',
+    localImage: '/assets/n723.avif',
+    id: '002'
+  },
+  {
+    title: 'Spider Sprite',
+    repo: 'https://github.com/20essentials/project-000-736',
+    localImage: '/assets/n736.avif',
+    id: '003'
+  },
+  {
+    title: 'Nope',
+    repo: 'https://github.com/20essentials/project-000-742',
+    localImage: '/assets/n742.avif',
+    id: '004'
+  },
+  {
+    title: 'Repo',
+    repo: 'https://github.com/20essentials/project-000-747',
+    localImage: '/assets/n747.avif',
+    id: '005'
+  },
+  {
+    title: 'Cat Ball',
+    repo: 'https://github.com/20essentials/project-1152',
+    localImage: '/assets/project-1152.avif',
+    id: '006'
+  },
+  {
+    title: 'Lluvia',
+    repo: 'https://github.com/20essentials/project-000-760',
+    localImage: '/assets/n760.avif',
+    id: '007'
+  },
+  {
+    title: 'Skew Animation',
+    repo: 'https://github.com/20essentials/project-000-766',
+    localImage: '/assets/n766.avif',
+    id: '008'
+  },
+  {
+    title: 'Button Y/A',
+    repo: 'https://github.com/20essentials/project-000-712',
+    localImage: '/assets/n712.avif',
+    id: '009'
+  },
+  {
+    title: 'Ghi',
+    repo: 'https://github.com/20essentials/project-000-717',
+    localImage: '/assets/n717.avif',
+    id: '010'
+  },
+  {
+    title: 'Rub',
+    repo: 'https://github.com/20essentials/project-000-777',
+    localImage: '/assets/n777.avif',
+    id: '011'
+  },
+  {
+    title: 'Background Animate',
+    repo: 'https://github.com/20essentials/project-000-783',
+    localImage: '/assets/n783.avif',
+    id: '012'
+  },
+  {
+    title: 'Victory',
+    repo: 'https://github.com/20essentials/project-000-791',
+    localImage: '/assets/n791.avif',
+    id: '013'
+  },
+  {
+    title: 'Note Border',
+    repo: 'https://github.com/20essentials/project-000-798',
+    localImage: '/assets/n798.avif',
+    id: '014'
+  },
+  {
+    title: 'Ink Fondo',
+    repo: 'https://github.com/20essentials/project-000-824',
+    localImage: '/assets/n824.avif',
+    id: '015'
+  },
+  {
+    title: 'Rot',
+    repo: 'https://github.com/20essentials/project-000-841',
+    localImage: '/assets/n841.avif',
+    id: '016'
+  },
+  {
+    title: 'Random Gradient',
+    repo: 'https://github.com/20essentials/project-000-850',
+    localImage: '/assets/n850.avif',
+    id: '017'
+  },
+  {
+    title: 'Girador',
+    repo: 'https://github.com/20essentials/project-000-864',
+    localImage: '/assets/n864.avif',
+    id: '018'
+  },
+  {
+    title: 'Slider Horizontal',
+    repo: 'https://github.com/20essentials/project-000-869',
+    localImage: '/assets/n869.avif',
+    id: '019'
+  },
+  {
+    title: 'Lion',
+    repo: 'https://github.com/20essentials/project-1153',
+    localImage: '/assets/project-1153.avif',
+    id: '020'
+  }
+];
+---
+
+<section class='am-container-cards'>
+  <div class='backdrop'>
+    <div class='backdrop__track'>
+      <div class='backdrop__curve'>
+        <div class='backdrop__images'>
+          {
+            arrayCards.map(({ id, localImage, repo, title }) => (
+              <a class='card' href={repo} target='_blank'>
+                <img src={baseUrl(localImage)} alt={title} title={title} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  html {
+  }
+
+  .am-container-cards {
+    scroll-snap-type: y mandatory;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    font-family: Times;
+
+    &,
+    * {
+      pointer-events: none;
+    }
+  }
+
+  .card {
+    cursor: grab;
+    position: relative;
+    z-index: 500;
+    pointer-events: auto !important;
+  }
+
+  .backdrop {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    top: 0;
+    z-index: 50;
+  }
+
+  .backdrop:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .backdrop__track {
+    --size-4: 2vh;
+    width: 100%;
+    position: absolute;
+    inset: 0;
+    rotate: -10deg;
+    translate: -0vmin -4vmin;
+    mask: linear-gradient(0deg, transparent 0, black 15% 85%, transparent) 0 50% /
+      100% calc(100% - (2 * var(--size-4))) no-repeat;
+  }
+
+  .backdrop__curve {
+    --size: 100vw;
+    --size-4: 20vmin;
+    position: absolute;
+    inset: 0;
+    mask:
+      radial-gradient(35vw 120vh at 0 50%, transparent 0 50%, black 50.5%) 1% 50% /
+        50vw 200vh no-repeat,
+      radial-gradient(35vw 120vh at 100% 50%, transparent 0 50%, black 50.5%) 99%
+        50% / 50vw 200vh no-repeat;
+  }
+
+  .backdrop__images {
+    --padding: 10vmin;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% calc(-10vmin + ((10 / 16) * -40vw));
+    gap: var(--padding);
+    padding-top: var(--padding);
+    animation: shift both linear;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes shift {
+    to {
+      translate: -50%
+        calc(
+          (-10vmin + ((10 / 16) * -40vw)) - ((100% - ((10 / 16) * 80vw) - 10vmin))
+        );
+    }
+  }
+
+  img {
+    width: 80vw;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+</style>

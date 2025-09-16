@@ -1,0 +1,98 @@
+---
+import { baseUrl } from '@/utils/functions';
+const logo = baseUrl('/assets/materialize.svg');
+---
+
+<div class='scene'>
+  <div class='layeredText'>
+    <span>20 Projects With Materialize</span>
+    <div class='layers' aria-hidden='true'>
+      <div class='layer' style='--i: 1;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 2;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 3;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 4;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 5;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 6;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 7;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 8;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 9;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 10;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 11;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 12;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 13;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 14;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 15;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 16;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 17;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 18;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 19;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 20;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 21;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 22;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 23;'>20 Projects With Materialize</div>
+      <div class='layer' style='--i: 24;'>20 Projects With Materialize</div>
+    </div>
+
+    <img src={logo} alt='Logo' class='am-logo' />
+  </div>
+</div>
+
+<style>
+  .am-logo {
+    position: absolute;
+    width: 6vmax;
+    bottom: -11vmin;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .scene {
+    perspective: 500vmax;
+
+    * {
+      transform-style: preserve-3d;
+      font-size: 3.4vmax;
+
+      @media (width <= 1111px) and (orientation: portrait) {
+        font-size: 2.4vmax;
+      }
+    }
+  }
+
+  .layeredText {
+    --layers-count: 24;
+    --layer-offset: 0.05vmax;
+    position: relative;
+    font-family: Montserrat, sans-serif;
+    font-weight: 900;
+    transform: rotateX(30deg);
+    animation: pulsing 2s infinite ease-out;
+
+    span {
+      color: black;
+      text-shadow: 0 0 0.4vmax #003;
+    }
+
+    .layers,
+    .layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .layer {
+      --n: calc(var(--i) / var(--layers-count));
+      transform: translateZ(calc(var(--i) * var(--layer-offset)));
+      color: hsl(333 55% calc(var(--n) * 100%));
+    }
+  }
+
+  @keyframes pulsing {
+    0%,
+    100% {
+      scale: 1;
+    }
+    20% {
+      scale: 1.2;
+    }
+  }
+</style>
